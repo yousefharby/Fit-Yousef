@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="theme-color" content="#0c0c0c">
+    <title>FitPro — برنامجك</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            --bg: #0c0c0c;
+            --bg2: #131313;
+            --bg3: #1a1a1a;
+            --card: #161616;
+            --card2: #1e1e1e;
+            --red: #e63946;
+            --red-dim: #7a1520;
+            --red-glow: rgba(230, 57, 70, 0.12);
+            --red-border: rgba(230, 57, 70, 0.25);
+            --text: #f5f5f5;
+            --muted: #666;
+            --muted2: #999;
+            --border: #222;
+            --white: rgba(255, 255, 255, 0.06);
+            --sidebar-w: 260px;
+            --topbar-h: 60px;
+            --mob-nav: 64px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden
+        }
+
+        /* ── LAYOUT ── */
+        .app {
+            display: flex;
+            height: 100vh;
+            overflow: hidden
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            background: var(--bg2);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            z-index: 50;
+        }
+
+        .sb-logo {
+            padding: 24px 20px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sb-logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .sb-logo-text span {
+            color: var(--red)
+        }
+
+        .sb-logo-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+            letter-spacing: 1px
+        }
+
+        .sb-nav {
+            flex: 1;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px
+        }
+
+        .sb-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.18s;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted2);
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .sb-item:hover {
+            background: var(--white);
+            color: var(--text)
+        }
+
+        .sb-item.active {
+            background: var(--red-glow);
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        .sb-item-icon {
+            font-size: 18px;
+            width: 22px;
+            text-align: center
+        }
+
+        .sb-badge {
+            margin-right: auto;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            background: var(--red);
+            color: #fff;
+        }
+
+        .sb-profile {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sb-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--red-glow);
+            border: 2px solid var(--red-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .sb-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sb-name {
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .sb-stats-small {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 1px
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0
+        }
+
+        /* TOPBAR */
+        .topbar {
+            height: var(--topbar-h);
+            flex-shrink: 0;
+            background: rgba(12, 12, 12, 0.9);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .topbar-title {
+            font-size: 18px;
+            font-weight: 700
+        }
+
+        .topbar-title span {
+            color: var(--red)
+        }
+
+        .hamburger {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .clock-pill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 2px;
+        }
+
+        .today-pill {
+            background: var(--red-glow);
+            border: 1px solid var(--red-border);
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .notif-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 1.5px solid var(--bg);
+        }
+
+        /* SCREENS */
+        .screen {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px
+        }
+
+        .screen::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .screen::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px
+        }
+
+        .screen.active {
+            display: block
+        }
+
+        /* MOBILE NAV */
+        .mob-nav {
+            display: none;
+            height: var(--mob-nav);
+            background: rgba(12, 12, 12, 0.95);
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            flex-shrink: 0;
+        }
+
+        .mob-nav-inner {
+            display: flex;
+            height: 100%
+        }
+
+        .mob-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .mob-nav-item.active {
+            color: var(--red)
+        }
+
+        .mob-icon {
+            font-size: 20px
+        }
+
+        .mob-nav-item.active .mob-icon {
+            filter: drop-shadow(0 0 6px rgba(230, 57, 70, 0.6))
+        }
+
+        /* ── HOME SCREEN ── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 14px
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 14px
+        }
+
+        .hero-banner {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 40%;
+            background: linear-gradient(270deg, rgba(230, 57, 70, 0.07) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 6px
+        }
+
+        .hero-title .red {
+            color: var(--red)
+        }
+
+        .hero-subtitle {
+            font-size: 13px;
+            color: var(--muted2);
+            margin-bottom: 16px
+        }
+
+        .hero-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .hero-bar-bg {
+            flex: 1;
+            height: 5px;
+            background: var(--white);
+            border-radius: 3px;
+            overflow: hidden
+        }
+
+        .hero-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: var(--red);
+            transition: width 0.8s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .hero-bar-txt {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--red);
+            min-width: 30px
+        }
+
+        .hero-big-num {
+            position: absolute;
+            top: 50%;
+            right: 24px;
+            transform: translateY(-50%);
+            font-family: 'Oswald', sans-serif;
+            font-size: 72px;
+            font-weight: 700;
+            color: rgba(230, 57, 70, 0.08);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px
+        }
+
+        .kpi-val {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        .kpi-unit {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .kpi-icon {
+            font-size: 20px;
+            margin-bottom: 8px
+        }
+
+        .alarm-widget {
+            background: var(--card);
+            border: 1px solid var(--red-border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--red-glow);
+        }
+
+        .alarm-left {}
+
+        .alarm-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--red);
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .alarm-time-big {
+            font-family: 'Oswald', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 3px
+        }
+
+        .alarm-desc {
+            font-size: 12px;
+            color: var(--muted2);
+            margin-top: 3px
+        }
+
+        .alarm-days {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px
+        }
+
+        .alarm-day {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--card2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .alarm-day.on {
+            background: rgba(230, 57, 70, 0.15);
+            border-color: var(--red-border);
+            color: var(--red)
+        }
+
+        .toggle {
+            width: 50px;
+            height: 26px;
+            border-radius: 13px;
+            background: var(--red);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .toggle.off {
+            background: var(--border)
+        }
+
+        .toggle-k {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--text);
+            transition: all 0.2s;
+        }
+
+        .toggle.off .toggle-k {
+            right: auto;
+            left: 3px
+        }
+
+        .next-meal-widget {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .next-meal-widget:hover {
+            border-color: rgba(230, 57, 70, 0.4)
+        }
+
+        .nm-icon {
+            font-size: 28px
+        }
+
+        .nm-info {
+            flex: 1
+        }
+
+        .nm-lbl {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 3px
+        }
+
+        .nm-name {
+            font-size: 16px;
+            font-weight: 700
+        }
+
+        .nm-time {
+            font-size: 13px;
+            color: var(--red);
+            margin-top: 2px;
+            font-weight: 600
+        }
+
+        .nm-arrow {
+            font-size: 20px;
+            color: var(--muted);
+            font-family: 'Oswald', sans-serif
+        }
+
+        .water-widget {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .water-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px
+        }
+
+        .water-title {
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .water-count {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--red)
+        }
+
+        .water-cups {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .cup {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .cup.full {
+            background: rgba(230, 57, 70, 0.15);
+            border-color: var(--red-border)
+        }
+
+        .cup:hover {
+            transform: scale(1.1)
+        }
+
+        /* ── WORKOUT SCREEN ── */
+        .day-strip {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 18px;
+            overflow-x: auto;
+            padding-bottom: 4px
+        }
+
+        .day-strip::-webkit-scrollbar {
+            display: none
+        }
+
+        .day-chip {
+            flex-shrink: 0;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--muted);
+            transition: all 0.18s;
+            letter-spacing: 0.5px;
+        }
+
+        .day-chip.active {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red)
+        }
+
+        .day-chip.rest-d {
+            border-color: rgba(255, 255, 255, 0.08)
+        }
+
+        .day-chip.rest-d.active {
+            background: var(--bg3);
+            color: var(--muted2);
+            border-color: var(--border)
+        }
+
+        .today-chip {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--red);
+            border: 1px solid var(--red-border);
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .workout-meta {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .wm-left {}
+
+        .wm-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        .wm-sub {
+            font-size: 13px;
+            color: var(--muted2);
+            margin-top: 4px
+        }
+
+        .wm-tag {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--red);
+            border: 1px solid var(--red-border);
+            letter-spacing: 1px;
+        }
+
+        .wm-tag.rest {
+            background: var(--white);
+            color: var(--muted);
+            border-color: var(--border)
+        }
+
+        .ex-table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        .ex-table-head {
+            display: grid;
+            grid-template-columns: 40px 1fr 90px 80px 36px;
+            gap: 0;
+            padding: 0 16px;
+            margin-bottom: 8px;
+        }
+
+        .ex-th {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase
+        }
+
+        .ex-row {
+            display: grid;
+            grid-template-columns: 40px 1fr 90px 80px 36px;
+            gap: 0;
+            padding: 12px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 6px;
+            align-items: center;
+            transition: border-color 0.2s, background 0.2s;
+            cursor: default;
+        }
+
+        .ex-row:hover {
+            border-color: rgba(230, 57, 70, 0.2)
+        }
+
+        .ex-row.done {
+            background: rgba(34, 197, 94, 0.04);
+            border-color: rgba(34, 197, 94, 0.2)
+        }
+
+        .ex-num-cell {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--red-glow);
+            border: 1px solid var(--red-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--red);
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .ex-row.done .ex-num-cell {
+            background: rgba(34, 197, 94, 0.12);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: #22c55e
+        }
+
+        .ex-name-cell .name {
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .ex-name-cell .note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .ex-sets-cell {
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .ex-rest-cell {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .check-cell {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.15s;
+            justify-self: center;
+        }
+
+        .ex-row.done .check-cell {
+            background: #22c55e;
+            border-color: #22c55e;
+            color: #fff
+        }
+
+        .rest-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .rest-big {
+            font-size: 56px;
+            margin-bottom: 14px
+        }
+
+        .rest-h {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--muted2);
+            letter-spacing: 2px;
+            margin-bottom: 10px
+        }
+
+        .rest-p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.8
+        }
+
+        /* ── NUTRITION SCREEN ── */
+        .macro-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        .macro-c {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .macro-c-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+
+        .macro-c-val {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 700
+        }
+
+        .macro-c-unit {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .macro-bar {
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 8px;
+            background: var(--white)
+        }
+
+        .macro-fill {
+            height: 100%;
+            border-radius: 2px
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border)
+        }
+
+        .meal-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .meal-card:hover {
+            border-color: rgba(230, 57, 70, 0.3)
+        }
+
+        .mc-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px
+        }
+
+        .mc-icon {
+            font-size: 22px
+        }
+
+        .mc-info {
+            flex: 1
+        }
+
+        .mc-name {
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .mc-time {
+            font-size: 12px;
+            color: var(--red);
+            font-weight: 600;
+            margin-top: 1px
+        }
+
+        .mc-cal {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--red-glow);
+            border: 1px solid var(--red-border);
+            color: var(--red);
+        }
+
+        .food-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px
+        }
+
+        .food-chip {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--white);
+            border: 1px solid var(--border);
+        }
+
+        .forbidden-box {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 8px;
+        }
+
+        .fb-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px
+        }
+
+        .fb-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ef4444
+        }
+
+        .fb-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px
+        }
+
+        .fb-chip {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .alt-box {
+            background: rgba(34, 197, 94, 0.04);
+            border: 1px solid rgba(34, 197, 94, 0.18);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 8px;
+        }
+
+        .ab-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px
+        }
+
+        .ab-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #22c55e
+        }
+
+        .alt-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 13px
+        }
+
+        .alt-old {
+            color: var(--muted);
+            text-decoration: line-through;
+            font-size: 12px
+        }
+
+        .alt-arr {
+            color: #22c55e;
+            font-weight: 900;
+            font-size: 14px
+        }
+
+        .alt-new {
+            font-weight: 600
+        }
+
+        /* ── TIPS SCREEN ── */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px
+        }
+
+        .tip-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: border-color 0.2s;
+        }
+
+        .tip-card:hover {
+            border-color: var(--red-border)
+        }
+
+        .tip-icon {
+            font-size: 28px;
+            margin-bottom: 10px
+        }
+
+        .tip-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .tip-body {
+            font-size: 13px;
+            color: var(--muted2);
+            line-height: 1.7
+        }
+
+        .tip-rule {
+            background: var(--red-glow);
+            border: 1px solid var(--red-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .tr-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--red);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tr-text {
+            font-size: 13px;
+            line-height: 1.7;
+            font-weight: 600
+        }
+
+        /* ── OVERLAY (mobile sidebar) ── */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 49;
+        }
+
+        .overlay.show {
+            display: block
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-80px);
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform 0.3s;
+            z-index: 999;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0)
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                transform: translateX(100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0)
+            }
+
+            .hamburger {
+                display: flex
+            }
+
+            .today-pill {
+                display: none
+            }
+
+            .screen {
+                padding: 16px 14px
+            }
+
+            .mob-nav {
+                display: flex
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .macro-cards {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .macro-cards .macro-c:last-child {
+                grid-column: span 2
+            }
+
+            .ex-table-head {
+                display: none
+            }
+
+            .ex-row {
+                grid-template-columns: 36px 1fr 70px 36px
+            }
+
+            .ex-rest-cell {
+                display: none
+            }
+
+            .hero-big-num {
+                display: none
+            }
+
+            .topbar {
+                padding: 0 14px
+            }
+
+            .alarm-widget {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fu {
+            animation: fadeUp 0.35s ease both
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar" id="sidebar">
+            <div class="sb-logo">
+                <div class="sb-logo-text">FIT<span>PRO</span></div>
+                <div class="sb-logo-sub">PERSONAL FITNESS SYSTEM</div>
+            </div>
+            <div class="sb-nav">
+                <div class="sb-item active" id="nav-home" onclick="goTo('home')">
+                    <div class="sb-item-icon">🏠</div> الرئيسية
+                </div>
+                <div class="sb-item" id="nav-workout" onclick="goTo('workout')">
+                    <div class="sb-item-icon">🏋️</div> التمرين
+                    <div class="sb-badge" id="nav-workout-badge">اليوم</div>
+                </div>
+                <div class="sb-item" id="nav-nutrition" onclick="goTo('nutrition')">
+                    <div class="sb-item-icon">🥗</div> التغذية
+                </div>
+                <div class="sb-item" id="nav-tips" onclick="goTo('tips')">
+                    <div class="sb-item-icon">⚡</div> النصايح
+                </div>
+            </div>
+            <div class="sb-profile">
+                <div class="sb-avatar"><img src="logo.png" alt="Logo"></div>
+                <div>
+                    <div class="sb-name">Yousef Harby Fit</div>
+                    <div class="sb-stats-small">80 كجم • 170 سم • 15 سنة</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+        <!-- MAIN -->
+        <div class="main">
+
+            <!-- TOPBAR -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <div class="hamburger" id="hamburger" onclick="toggleSidebar()">☰</div>
+                    <div class="topbar-title" id="topbar-title">الرئيسية</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="today-pill" id="today-pill">--</div>
+                    <div class="clock-pill" id="clock">--:--</div>
+                    <div class="notif-btn" onclick="requestNotif()" title="تفعيل الإشعارات">
+                        🔔<div class="notif-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ HOME ══ -->
+            <div class="screen active" id="screen-home">
+
+                <div class="hero-banner fu">
+                    <div class="hero-tag">⚡ برنامجك اليومي</div>
+                    <div class="hero-title" id="hero-title">جاري التحميل<span class="red">.</span></div>
+                    <div class="hero-subtitle" id="hero-sub">—</div>
+                    <div class="hero-bar-wrap">
+                        <div class="hero-bar-bg">
+                            <div class="hero-bar-fill" id="hero-bar" style="width:0%"></div>
+                        </div>
+                        <div class="hero-bar-txt" id="hero-bar-txt">0/3</div>
+                    </div>
+                    <div class="hero-big-num" id="hero-big">—</div>
+                </div>
+
+                <div class="alarm-widget fu" style="animation-delay:.08s">
+                    <div class="alarm-left">
+                        <div class="alarm-tag">⏰ منبه التمرين</div>
+                        <div class="alarm-time-big">01:00 ص</div>
+                        <div class="alarm-desc">قبل الجيم بساعة — الساعة 2 الصبح</div>
+                        <div class="alarm-days">
+                            <div class="alarm-day on">أحد</div>
+                            <div class="alarm-day">اثنين</div>
+                            <div class="alarm-day on">ثلاثاء</div>
+                            <div class="alarm-day">أربعاء</div>
+                            <div class="alarm-day on">خميس</div>
+                            <div class="alarm-day">جمعة</div>
+                            <div class="alarm-day">سبت</div>
+                        </div>
+                    </div>
+                    <button class="toggle" id="alarmToggle" onclick="toggleAlarm()">
+                        <div class="toggle-k"></div>
+                    </button>
+                </div>
+
+                <div class="next-meal-widget fu" style="animation-delay:.12s" onclick="goTo('nutrition')">
+                    <div class="nm-icon" id="nm-icon">🍽️</div>
+                    <div class="nm-info">
+                        <div class="nm-lbl">الوجبة القادمة</div>
+                        <div class="nm-name" id="nm-name">جاري الحساب</div>
+                        <div class="nm-time" id="nm-time">—</div>
+                    </div>
+                    <div class="nm-arrow">‹</div>
+                </div>
+
+                <div class="grid-4 fu" style="animation-delay:.16s">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">🏋️</div>
+                        <div class="kpi-label">تمرين</div>
+                        <div class="kpi-val">3</div>
+                        <div class="kpi-unit">أيام/أسبوع</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">🔥</div>
+                        <div class="kpi-label">كالوري</div>
+                        <div class="kpi-val">2200</div>
+                        <div class="kpi-unit">يومياً</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">💪</div>
+                        <div class="kpi-label">بروتين</div>
+                        <div class="kpi-val">130</div>
+                        <div class="kpi-unit">جم/يوم</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">💧</div>
+                        <div class="kpi-label">مياه</div>
+                        <div class="kpi-val" id="water-display">0/10</div>
+                        <div class="kpi-unit">كوب اليوم</div>
+                    </div>
+                </div>
+
+                <div class="water-widget fu" style="animation-delay:.2s">
+                    <div class="water-header">
+                        <div class="water-title">💧 تتبع المياه</div>
+                        <div class="water-count" id="water-count-big">0 / 10</div>
+                    </div>
+                    <div class="water-cups" id="water-cups"></div>
+                </div>
+
+            </div>
+
+            <!-- ══ WORKOUT ══ -->
+            <div class="screen" id="screen-workout">
+                <div class="day-strip" id="day-strip"></div>
+                <div id="workout-body"></div>
+            </div>
+
+            <!-- ══ NUTRITION ══ -->
+            <div class="screen" id="screen-nutrition">
+
+                <div class="macro-cards fu">
+                    <div class="macro-c">
+                        <div class="macro-c-label">🥩 بروتين</div>
+                        <div class="macro-c-val" style="color:var(--red)">130</div>
+                        <div class="macro-c-unit">جرام يومياً</div>
+                        <div class="macro-bar">
+                            <div class="macro-fill" style="width:35%;background:var(--red)"></div>
+                        </div>
+                    </div>
+                    <div class="macro-c">
+                        <div class="macro-c-label">🍚 كارب</div>
+                        <div class="macro-c-val" style="color:#60a5fa">230</div>
+                        <div class="macro-c-unit">جرام يومياً</div>
+                        <div class="macro-bar">
+                            <div class="macro-fill" style="width:50%;background:#60a5fa"></div>
+                        </div>
+                    </div>
+                    <div class="macro-c">
+                        <div class="macro-c-label">🥑 دهون</div>
+                        <div class="macro-c-val" style="color:#f59e0b">60</div>
+                        <div class="macro-c-unit">جرام يومياً</div>
+                        <div class="macro-bar">
+                            <div class="macro-fill" style="width:20%;background:#f59e0b"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">الوجبات اليومية</div>
+
+                <div class="meal-card fu">
+                    <div class="mc-header">
+                        <div class="mc-icon">🌅</div>
+                        <div class="mc-info">
+                            <div class="mc-name">الفطار</div>
+                            <div class="mc-time">7:00 - 8:00 صباحاً</div>
+                        </div>
+                        <div class="mc-cal">~500 سعر</div>
+                    </div>
+                    <div class="food-chips"><span class="food-chip">🥚 3 بيضات</span><span class="food-chip">🍞 2 توست
+                            أسمر</span><span class="food-chip">🧀 جبن قليل الدسم</span><span class="food-chip">🍌
+                            موزة</span><span class="food-chip">🥛 كوباية لبن</span></div>
+                </div>
+
+                <div class="meal-card fu">
+                    <div class="mc-header">
+                        <div class="mc-icon">🕙</div>
+                        <div class="mc-info">
+                            <div class="mc-name">سناك الضهر</div>
+                            <div class="mc-time">10:30 صباحاً</div>
+                        </div>
+                        <div class="mc-cal">~200 سعر</div>
+                    </div>
+                    <div class="food-chips"><span class="food-chip">🫙 زبادي يوناني</span><span class="food-chip">🍎
+                            فاكهة</span><span class="food-chip">🌰 مكسرات غير مملحة</span></div>
+                </div>
+
+                <div class="meal-card fu">
+                    <div class="mc-header">
+                        <div class="mc-icon">☀️</div>
+                        <div class="mc-info">
+                            <div class="mc-name">الغداء</div>
+                            <div class="mc-time">1:00 - 2:00 ظهراً</div>
+                        </div>
+                        <div class="mc-cal">~700 سعر</div>
+                    </div>
+                    <div class="food-chips"><span class="food-chip">🍗 150جم فراخ مشوية</span><span class="food-chip">🍚
+                            كوباية أرز</span><span class="food-chip">🥗 سلطة خضراء</span><span class="food-chip">🫒 زيت
+                            زيتون</span></div>
+                </div>
+
+                <div class="meal-card fu" style="border-color:var(--red-border)">
+                    <div class="mc-header">
+                        <div class="mc-icon">💪</div>
+                        <div class="mc-info">
+                            <div class="mc-name">قبل التمرين</div>
+                            <div class="mc-time">01:00 ص — قبل الجيم بساعة</div>
+                        </div>
+                        <div class="mc-cal">~250 سعر</div>
+                    </div>
+                    <div class="food-chips"><span class="food-chip">🍌 موزة</span><span class="food-chip">🥜 زبدة فول
+                            سوداني</span><span class="food-chip">🍞 توست أسمر</span></div>
+                </div>
+
+                <div class="meal-card fu">
+                    <div class="mc-header">
+                        <div class="mc-icon">🔄</div>
+                        <div class="mc-info">
+                            <div class="mc-name">بعد التمرين</div>
+                            <div class="mc-time">02:30 - 03:00 ص</div>
+                        </div>
+                        <div class="mc-cal">~300 سعر</div>
+                    </div>
+                    <div class="food-chips"><span class="food-chip">🥛 كوباية لبن</span><span class="food-chip">🥚 2
+                            بيضة</span><span class="food-chip">🍌 موزة</span></div>
+                </div>
+
+                <div class="meal-card fu">
+                    <div class="mc-header">
+                        <div class="mc-icon">🌙</div>
+                        <div class="mc-info">
+                            <div class="mc-name">العشا</div>
+                            <div class="mc-time">7:00 - 8:00 مساءً</div>
+                        </div>
+                        <div class="mc-cal">~450 سعر</div>
+                    </div>
+                    <div class="food-chips"><span class="food-chip">🥩 لحمة أو فراخ مشوية</span><span
+                            class="food-chip">🥦 خضروات مشوية</span><span class="food-chip">🍠 بطاطس مسلوقة</span></div>
+                </div>
+
+                <div class="section-title">الممنوعات</div>
+                <div class="forbidden-box fu">
+                    <div class="fb-head"><span style="font-size:18px">⛔</span>
+                        <div class="fb-title">ابعد عنهم تماماً</div>
+                    </div>
+                    <div class="fb-chips">
+                        <span class="fb-chip">🍔 فاست فود يومي</span>
+                        <span class="fb-chip">🥤 غازيات</span>
+                        <span class="fb-chip">🍰 حلويات كتير</span>
+                        <span class="fb-chip">🍟 قلي في زيت</span>
+                        <span class="fb-chip">🍫 شوكولاتة يومية</span>
+                        <span class="fb-chip">💊 supplements الآن</span>
+                        <span class="fb-chip">🧂 ملح زيادة</span>
+                        <span class="fb-chip">🍞 عيش أبيض كتير</span>
+                        <span class="fb-chip">🧃 عصير معلب</span>
+                        <span class="fb-chip">🍕 بيتزا أسبوعياً</span>
+                    </div>
+                </div>
+
+                <div class="section-title">البدائل الصحية</div>
+                <div class="alt-box fu">
+                    <div class="ab-head"><span style="font-size:18px">✅</span>
+                        <div class="ab-title">بدّل كده</div>
+                    </div>
+                    <div class="alt-row"><span class="alt-old">أرز أبيض</span><span class="alt-arr">→</span><span
+                            class="alt-new">أرز بني أو كينوا</span></div>
+                    <div class="alt-row"><span class="alt-old">عيش أبيض</span><span class="alt-arr">→</span><span
+                            class="alt-new">توست أسمر أو خبز جاودار</span></div>
+                    <div class="alt-row"><span class="alt-old">غازية</span><span class="alt-arr">→</span><span
+                            class="alt-new">مياه بليمون أو مياه فوارة</span></div>
+                    <div class="alt-row"><span class="alt-old">شيبس وسناكس</span><span class="alt-arr">→</span><span
+                            class="alt-new">مكسرات غير مملحة</span></div>
+                    <div class="alt-row"><span class="alt-old">أيس كريم</span><span class="alt-arr">→</span><span
+                            class="alt-new">زبادي يوناني بعسل</span></div>
+                    <div class="alt-row"><span class="alt-old">عصير معلب</span><span class="alt-arr">→</span><span
+                            class="alt-new">عصير طبيعي أو فاكهة</span></div>
+                    <div class="alt-row"><span class="alt-old">فراخ مقلية</span><span class="alt-arr">→</span><span
+                            class="alt-new">فراخ مشوية أو في الفرن</span></div>
+                </div>
+
+            </div>
+
+            <!-- ══ TIPS ══ -->
+            <div class="screen" id="screen-tips">
+                <div class="section-title">القواعد الذهبية</div>
+                <div class="tip-rule fu">
+                    <div class="tr-num">1</div>
+                    <div class="tr-text">الاستمرارية > الكثافة — 3 أيام ثابت كل أسبوع أهم من أسبوع مكثف وبعدين توقف شهر
+                    </div>
+                </div>
+                <div class="tip-rule fu" style="animation-delay:.06s">
+                    <div class="tr-num">2</div>
+                    <div class="tr-text">الشكل الصح قبل الوزن التقيل — عظامك لسه بتنمو، أي إصابة تعطل كل حاجة</div>
+                </div>
+                <div class="tip-rule fu" style="animation-delay:.09s">
+                    <div class="tr-num">3</div>
+                    <div class="tr-text">النوم 8-9 ساعات — العضل بيكبر وانت نايم مش وانت بتتمرن</div>
+                </div>
+                <div class="tip-rule fu" style="animation-delay:.12s">
+                    <div class="tr-num">4</div>
+                    <div class="tr-text">مياه 3 لتر يومياً — الديهايدريشن بيقلل الأداء 20% على الأقل</div>
+                </div>
+                <div class="tip-rule fu" style="animation-delay:.15s">
+                    <div class="tr-num">5</div>
+                    <div class="tr-text">كل 2 أسبوع زود الوزن شوية — Progressive Overload هو سر البناء</div>
+                </div>
+
+                <div class="section-title">نصايح إضافية</div>
+                <div class="tips-grid">
+                    <div class="tip-card fu">
+                        <div class="tip-icon">📸</div>
+                        <div class="tip-title">صوّر نفسك</div>
+                        <div class="tip-body">كل أسبوعين في نفس الإضاءة — التغيير بيبان على المدى البعيد مش يومياً</div>
+                    </div>
+                    <div class="tip-card fu" style="animation-delay:.06s">
+                        <div class="tip-icon">🍳</div>
+                        <div class="tip-title">حضّر أكلك</div>
+                        <div class="tip-body">Meal prep يوم الجمعة أو السبت — لما الأكل جاهز مش هتاكل جنك فود</div>
+                    </div>
+                    <div class="tip-card fu" style="animation-delay:.09s">
+                        <div class="tip-icon">🎵</div>
+                        <div class="tip-title">موسيقى التمرين</div>
+                        <div class="tip-body">الأبحاث بتقول إن الموسيقى السريعة بتزود الأداء 15%</div>
+                    </div>
+                    <div class="tip-card fu" style="animation-delay:.12s">
+                        <div class="tip-icon">🧘</div>
+                        <div class="tip-title">Warm-up مهم</div>
+                        <div class="tip-body">5 دقايق كارديو خفيف + stretch قبل كل تمرين — هتحميك من الإصابات</div>
+                    </div>
+                    <div class="tip-card fu" style="animation-delay:.15s">
+                        <div class="tip-icon">📏</div>
+                        <div class="tip-title">قِس تقدمك</div>
+                        <div class="tip-body">الوزن وحده مش كافي — قِس محيط الخصر والكتف كل شهر</div>
+                    </div>
+                    <div class="tip-card fu" style="animation-delay:.18s">
+                        <div class="tip-icon">🚫</div>
+                        <div class="tip-title">مفيش Supplements</div>
+                        <div class="tip-body">في عمرك 15 جسمك بينتج هرمونات طبيعية أكتر من أي supplement — مش محتاجه
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOBILE NAV -->
+            <div class="mob-nav">
+                <div class="mob-nav-inner">
+                    <div class="mob-nav-item active" id="mob-home" onclick="goTo('home')">
+                        <div class="mob-icon">🏠</div>الرئيسية
+                    </div>
+                    <div class="mob-nav-item" id="mob-workout" onclick="goTo('workout')">
+                        <div class="mob-icon">🏋️</div>التمرين
+                    </div>
+                    <div class="mob-nav-item" id="mob-nutrition" onclick="goTo('nutrition')">
+                        <div class="mob-icon">🥗</div>التغذية
+                    </div>
+                    <div class="mob-nav-item" id="mob-tips" onclick="goTo('tips')">
+                        <div class="mob-icon">⚡</div>النصايح
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /main -->
+    </div><!-- /app -->
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const WORKOUT_DAYS = [0, 2, 4];
+        const DAY_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const SCREENS = { home: 'الرئيسية', workout: 'التمرين', nutrition: 'التغذية', tips: 'النصايح' };
+        const MEALS = [
+            { n: 'الفطار', ic: '🌅', h: 7, m: 0 },
+            { n: 'سناك الضهر', ic: '🕙', h: 10, m: 30 },
+            { n: 'الغداء', ic: '☀️', h: 13, m: 0 },
+            { n: 'قبل التمرين', ic: '💪', h: 1, m: 0 },
+            { n: 'بعد التمرين', ic: '🔄', h: 2, m: 30 },
+            { n: 'العشا', ic: '🌙', h: 19, m: 0 }
+        ];
+        const WK = {
+            0: {
+                name: 'FULL BODY A', exercises: [
+                    { n: 'Squat (سكوات)', note: 'ظهر مستقيم — ركز على الشكل', sets: '3×10', rest: '90 ث' },
+                    { n: 'Bench Press (بنش)', note: 'إبدأ بوزن خفيف جداً', sets: '3×10', rest: '90 ث' },
+                    { n: 'Lat Pulldown (لات)', note: 'شد للأسفل مش للخلف', sets: '3×10', rest: '90 ث' },
+                    { n: 'Dumbbell Shoulder Press', note: 'دمبلز مش بار — أأمن للكتف', sets: '3×12', rest: '60 ث' },
+                    { n: 'Plank', note: 'Core — وقت الراحة بين السيتات قليل', sets: '3×30ث', rest: '45 ث' }
+                ]
+            },
+            2: {
+                name: 'FULL BODY B', exercises: [
+                    { n: 'Romanian Deadlift', note: 'ظهر مستقيم — وزن خفيف أول ما تتعلم', sets: '3×10', rest: '90 ث' },
+                    { n: 'Incline Dumbbell Press', note: 'صدر علوي — زاوية 30-45 درجة', sets: '3×10', rest: '90 ث' },
+                    { n: 'Cable Row', note: 'ظهر وسط — اسحب للبطن مش لأعلى', sets: '3×12', rest: '90 ث' },
+                    { n: 'Dumbbell Curl (بايسبس)', note: 'متحركش الكوع — ثابت على جنبك', sets: '3×12', rest: '60 ث' },
+                    { n: 'Tricep Pushdown', note: 'كابل — كوع ثابت على جنبك', sets: '3×12', rest: '60 ث' }
+                ]
+            },
+            4: {
+                name: 'FULL BODY C', exercises: [
+                    { n: 'Leg Press', note: 'بديل أمان للسكوات بوزن أثقل', sets: '3×12', rest: '90 ث' },
+                    { n: 'Push-ups (بوش أب)', note: 'لو صعب — ابدأ على الركب', sets: '3×15', rest: '60 ث' },
+                    { n: 'Pull-ups / Assisted', note: 'استخدم الماكينة المساعدة لو مش قادر', sets: '3×8', rest: '90 ث' },
+                    { n: 'Lateral Raises', note: 'كتف — وزن خفيف جداً مش كتير', sets: '3×15', rest: '60 ث' },
+                    { n: 'Leg Raises (بطن)', note: 'Core — مهم جداً لتقوية الظهر', sets: '3×12', rest: '45 ث' }
+                ]
+            }
+        };
+
+        let alarmOn = true, waterCount = 0, done = {}, selDay = new Date().getDay();
+
+        function egypt() {
+            const n = new Date(), u = n.getTime() + n.getTimezoneOffset() * 60000;
+            return new Date(u + 3 * 3600000);
+        }
+
+        function updateClock() {
+            const t = egypt();
+            const h = String(t.getHours()).padStart(2, '0'), m = String(t.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = h + ':' + m;
+            const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            document.getElementById('today-pill').textContent = days[t.getDay()];
+        }
+
+        function updateHome() {
+            const t = egypt(), d = t.getDay();
+            const heroTitle = document.getElementById('hero-title');
+            const heroSub = document.getElementById('hero-sub');
+            const heroBig = document.getElementById('hero-big');
+            if (WORKOUT_DAYS.includes(d)) {
+                heroTitle.innerHTML = 'اليوم <span class="red">تمرين 💪</span>';
+                heroSub.textContent = WK[d].name + ' — الجيم الساعة 2:00 صباحاً';
+                heroBig.textContent = 'GYM';
+                document.getElementById('nav-workout-badge').textContent = 'اليوم';
+            } else {
+                heroTitle.innerHTML = 'اليوم <span style="color:var(--muted2)">راحة 😴</span>';
+                heroSub.textContent = 'استرخي — جسمك بيبني العضل دلوقتي';
+                heroBig.textContent = 'REST';
+                document.getElementById('nav-workout-badge').textContent = '';
+            }
+            const done_count = WORKOUT_DAYS.filter(x => x <= d).length;
+            const pct = Math.round(done_count / 3 * 100);
+            document.getElementById('hero-bar').style.width = pct + '%';
+            document.getElementById('hero-bar-txt').textContent = done_count + '/3';
+            updateNextMeal();
+        }
+
+        function updateNextMeal() {
+            const t = egypt(), now = t.getHours() * 60 + t.getMinutes();
+            const mins = MEALS.map(m => { let v = m.h * 60 + m.m; if (m.h < 5) v += 1440; return v; });
+            let idx = 0;
+            for (let i = 0; i < MEALS.length; i++) { if (mins[i] > now) { idx = i; break; } }
+            const diff = mins[idx] - now;
+            const hr = Math.floor(diff / 60), mn = diff % 60;
+            let ts = hr > 0 ? `بعد ${hr} ساعة${mn > 0 ? ' و' + mn + ' دقيقة' : ''}` : `بعد ${mn} دقيقة`;
+            if (diff <= 0) ts = 'الآن!';
+            document.getElementById('nm-icon').textContent = MEALS[idx].ic;
+            document.getElementById('nm-name').textContent = MEALS[idx].n;
+            document.getElementById('nm-time').textContent = ts;
+        }
+
+        function renderWater() {
+            const c = document.getElementById('water-cups');
+            c.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const d = document.createElement('div');
+                d.className = 'cup' + (i < waterCount ? ' full' : '');
+                d.textContent = '💧';
+                d.onclick = () => { if (i < waterCount) { waterCount = i; } else { waterCount = i + 1; } renderWater(); updateWaterDisplay(); showToast(waterCount === 10 ? '🎉 أنهيت مياهك!' : '💧 كوب ' + (waterCount) + ' من 10'); };
+                c.appendChild(d);
+            }
+        }
+
+        function updateWaterDisplay() {
+            document.getElementById('water-display').textContent = waterCount + '/10';
+            document.getElementById('water-count-big').textContent = waterCount + ' / 10';
+        }
+
+        function renderDayStrip() {
+            const strip = document.getElementById('day-strip');
+            strip.innerHTML = '';
+            const today = egypt().getDay();
+            DAY_AR.forEach((name, i) => {
+                const isRest = !WORKOUT_DAYS.includes(i);
+                const chip = document.createElement('div');
+                let cls = 'day-chip' + (isRest ? ' rest-d' : '') + (i === selDay ? ' active' : '');
+                chip.className = cls;
+                chip.innerHTML = name + (i === today ? '<span class="today-chip">اليوم</span>' : '');
+                chip.onclick = () => { selDay = i; renderDayStrip(); renderWorkoutBody(); };
+                strip.appendChild(chip);
+            });
+        }
+
+        function renderWorkoutBody() {
+            const body = document.getElementById('workout-body');
+            body.innerHTML = '';
+            if (!WORKOUT_DAYS.includes(selDay)) {
+                body.innerHTML = `
+      <div class="workout-meta fu">
+        <div class="wm-left"><div class="wm-name">${DAY_AR[selDay]}</div><div class="wm-sub">يوم راحة — لا تمرين اليوم</div></div>
+        <div class="wm-tag rest">راحة</div>
+      </div>
+      <div class="rest-panel fu">
+        <div class="rest-big">😴</div>
+        <div class="rest-h">RECOVERY DAY</div>
+        <div class="rest-p">جسمك بيبني العضل وانت بتاخد راحة<br>ممكن تمشي 20-30 دقيقة أو تسبح<br><br>💧 اشرب مياه كويس &nbsp;|&nbsp; 😴 نام 8-9 ساعات<br>🍗 أكل بروتين كافي حتى في أيام الراحة</div>
+      </div>`;
+                return;
+            }
+            const w = WK[selDay];
+            const key = 'd' + selDay;
+            if (!done[key]) done[key] = {};
+            const doneCount = Object.values(done[key]).filter(Boolean).length;
+            body.innerHTML = `
+    <div class="workout-meta fu">
+      <div class="wm-left">
+        <div class="wm-name">${w.name}</div>
+        <div class="wm-sub">${w.exercises.length} تمارين • الجيم الساعة 2:00 ص${doneCount > 0 ? ' • ' + doneCount + '/' + w.exercises.length + ' ✓' : ''}</div>
+      </div>
+      <div class="wm-tag">تمرين</div>
+    </div>
+    <div class="ex-table-head">
+      <div class="ex-th">#</div>
+      <div class="ex-th">التمرين</div>
+      <div class="ex-th">سيت × رابس</div>
+      <div class="ex-th">راحة</div>
+      <div class="ex-th"></div>
+    </div>`;
+            w.exercises.forEach((ex, i) => {
+                const isDone = done[key][i];
+                const row = document.createElement('div');
+                row.className = 'ex-row fu' + (isDone ? ' done' : '');
+                row.style.animationDelay = (i * 0.06) + 's';
+                row.innerHTML = `
+      <div class="ex-num-cell">${isDone ? '✓' : i + 1}</div>
+      <div class="ex-name-cell"><div class="name">${ex.n}</div><div class="note">${ex.note}</div></div>
+      <div class="ex-sets-cell">${ex.sets}</div>
+      <div class="ex-rest-cell">${ex.rest}</div>
+      <div class="check-cell" onclick="toggleEx(${selDay},${i})">${isDone ? '✓' : ''}</div>`;
+                body.appendChild(row);
+            });
+        }
+
+        function toggleEx(day, idx) {
+            const key = 'd' + day;
+            if (!done[key]) done[key] = {};
+            done[key][idx] = !done[key][idx];
+            renderWorkoutBody();
+            showToast(done[key][idx] ? '✅ ممتاز! كمّل!' : '↩️ تم الإلغاء');
+        }
+
+        function toggleAlarm() {
+            alarmOn = !alarmOn;
+            const b = document.getElementById('alarmToggle');
+            b.classList.toggle('off', !alarmOn);
+            showToast(alarmOn ? '🔔 المنبه شغّال!' : '🔕 المنبه متوقف');
+        }
+
+        function requestNotif() {
+            if (!('Notification' in window)) { showToast('⚠️ متصفحك مش بيدعم الإشعارات'); return; }
+            Notification.requestPermission().then(p => {
+                if (p === 'granted') {
+                    showToast('✅ الإشعارات شغّالة!');
+                    setInterval(() => {
+                        if (!alarmOn) return;
+                        const t = egypt(), h = t.getHours(), m = t.getMinutes(), d = t.getDay();
+                        if (h === 1 && m === 0 && WORKOUT_DAYS.includes(d)) {
+                            new Notification('💪 FitPro — وقت التمرين قرب!', { body: 'الجيم الساعة 2 الصبح — جهّز نفسك!' });
+                        }
+                    }, 60000);
+                } else {
+                    showToast('❌ اسمح بالإشعارات من الإعدادات');
+                }
+            });
+        }
+
+        function goTo(screen) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.mob-nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('screen-' + screen).classList.add('active');
+            document.getElementById('nav-' + screen).classList.add('active');
+            const mob = document.getElementById('mob-' + screen);
+            if (mob) mob.classList.add('active');
+            document.getElementById('topbar-title').textContent = SCREENS[screen];
+            if (screen === 'workout') { renderDayStrip(); renderWorkoutBody(); }
+            closeSidebar();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2400);
+        }
+
+        function init() {
+            selDay = egypt().getDay();
+            updateClock(); updateHome();
+            renderWater(); updateWaterDisplay();
+            renderDayStrip(); renderWorkoutBody();
+            setInterval(() => { updateClock(); updateHome(); }, 30000);
+        }
+        init();
+    </script>
+</body>
+
+</html>
